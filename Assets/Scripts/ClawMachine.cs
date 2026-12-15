@@ -16,7 +16,8 @@ public class ClawMachine : MonoBehaviour
 
     [Header("Doigts de la pince (facultatif)")]
     public Transform[] claws;             // ex : Claw_01, Claw_01.001, Claw_01.002
-    public Vector3 closeRotation = new Vector3(20f, 0f, 0f); // rotation locale ajoutée à la fermeture
+    public Vector3 closeRotation = new Vector3(20f, 0f, 0f); // rotation par défaut si aucune valeur individuelle n’est définie
+    public Vector3[] closeRotations; // optionnel : une rotation locale propre à chaque doigt (ordre identique à Claws)
     public float closeTime = 0.5f;
 
     [Header("Chance")]
@@ -42,13 +43,20 @@ public class ClawMachine : MonoBehaviour
     {
         if (messageText) messageText.text = "";
         if (winsText) winsText.text = "Gagnés : 0";
+        CacheOpenRotations();
+    }
 
-        if (claws != null)
+    void CacheOpenRotations()
+    {
+        if (claws == null)
         {
-            clawOpenRot = new Quaternion[claws.Length];
-            for (int i = 0; i < claws.Length; i++)
-                if (claws[i] != null) clawOpenRot[i] = claws[i].localRotation;
+            clawOpenRot = null;
+            return;
         }
+
+        clawOpenRot = new Quaternion[claws.Length];
+        for (int i = 0; i < claws.Length; i++)
+            if (claws[i] != null) clawOpenRot[i] = claws[i].localRotation;
     }
 
     // À appeler depuis le levier ou le bouton
@@ -67,8 +75,11 @@ public class ClawMachine : MonoBehaviour
         busy = true;
         if (messageText) messageText.text = "";
 
+        if (clawOpenRot == null || clawOpenRot.Length != (claws == null ? 0 : claws.Length))
+            CacheOpenRotations();
+
         Vector3 top = clawHead.position;
-        Vector3 bottom = top + Vector3.down * dropDistance;
+        Vector3 bottom = top + Vector3.down * Mathf.Max(0f, dropDistance);
 
         yield return MoveTo(bottom);
         yield return RotateClaws(true);
@@ -84,7 +95,7 @@ public class ClawMachine : MonoBehaviour
     {
         while ((clawHead.position - target).sqrMagnitude > 0.0001f)
         {
-            clawHead.position = Vector3.MoveTowards(clawHead.position, target, speed * Time.deltaTime);
+            clawHead.position = Vector3.MoveTowards(clawHead.position, target, Mathf.Max(0.01f, speed) * Time.deltaTime);
             yield return null;
         }
         clawHead.position = target;
@@ -100,7 +111,8 @@ public class ClawMachine : MonoBehaviour
         {
             if (claws[i] == null) continue;
             from[i] = claws[i].localRotation;
-            to[i] = closed ? clawOpenRot[i] * Quaternion.Euler(closeRotation) : clawOpenRot[i];
+            Vector3 rotation = closeRotations != null && i < closeRotations.Length ? closeRotations[i] : closeRotation;
+            to[i] = closed ? clawOpenRot[i] * Quaternion.Euler(rotation) : clawOpenRot[i];
         }
 
         float t = 0f;
