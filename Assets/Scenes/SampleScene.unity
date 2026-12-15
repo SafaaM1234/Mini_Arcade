@@ -207,7 +207,7 @@ MonoBehaviour:
   - {fileID: 813875964}
   closeRotation: {x: 20, y: 0, z: 0}
   closeTime: 0.5
-  winChance: 1
+  winChance: 0.3
   prizePrefabs:
   - {fileID: 2134239700842058093, guid: e0168ff71d2e0c641810ba2ad41fca39, type: 3}
   - {fileID: 6587321559491192202, guid: 9e61044487f320342bdadc8c21d4a975, type: 3}
@@ -13037,6 +13037,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7132134551022888968, guid: 0bea43eaf1fa9e54692ba04559c7c272, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13153,6 +13157,10 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Koala_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 6619951811029572631, guid: 022d2933584f1274ea7cdfdb57f74641, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13340,6 +13348,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3526241707568392631, guid: cde6e72d8d7d93e4ea31cb2653a026d5, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13408,6 +13420,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5182451085105251123, guid: 2868f5b06f5e7b04ba6d3d9d3aeb4a0e, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13474,6 +13490,10 @@ PrefabInstance:
     - target: {fileID: 7800003672573775851, guid: b5818eee7453ae648b6a9169c6becb05,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 347034989521867416, guid: b5818eee7453ae648b6a9169c6becb05, type: 3}
+      propertyPath: m_UseGravity
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -13653,6 +13673,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bear_01
       objectReference: {fileID: 0}
+    - target: {fileID: 3226529983230170697, guid: 04ec126e31105fd4a8391fb2aa328437, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13720,6 +13744,10 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Rabbit_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 2488694617850977375, guid: 62a03d9a9ef56a244bb92929a18afe56, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13815,6 +13843,10 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Fox_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 8559733282804264064, guid: 10d290910c436c344bcd45823632a335, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13927,6 +13959,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2928181607993792777, guid: b25b673075b070e46a386efa0ff7110e, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -13993,6 +14029,10 @@ PrefabInstance:
     - target: {fileID: 5693997040159467852, guid: c6a1a38a39fd7b540af9cfdd2e1d8f6d,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1780350846301355193, guid: c6a1a38a39fd7b540af9cfdd2e1d8f6d, type: 3}
+      propertyPath: m_UseGravity
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -14169,6 +14209,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Chick_01
       objectReference: {fileID: 0}
+    - target: {fileID: 4952245913155677928, guid: 9e61044487f320342bdadc8c21d4a975, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14235,6 +14279,10 @@ PrefabInstance:
     - target: {fileID: 3259822635645947763, guid: 27d7b14a5a504a243ab0cd037f86add0,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4994686590393174347, guid: 27d7b14a5a504a243ab0cd037f86add0, type: 3}
+      propertyPath: m_UseGravity
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -14313,6 +14361,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1691745429270964694, guid: d72145edb1b45a245aacfc9a7316c3b9, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -14379,6 +14431,10 @@ PrefabInstance:
     - target: {fileID: 660672403867469682, guid: f510972b5a591c641a9fc51ec27a1273,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1574061927127998028, guid: f510972b5a591c641a9fc51ec27a1273, type: 3}
+      propertyPath: m_UseGravity
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -14531,6 +14587,10 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Elephant_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 3773729694629908838, guid: aebed08fe73d4704bb20ffce3f80c411, type: 3}
+      propertyPath: m_UseGravity
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
