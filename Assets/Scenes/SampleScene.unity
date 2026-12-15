@@ -13512,7 +13512,7 @@ PrefabInstance:
       propertyPath: m_UseGravity
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3470349895218674167, guid: b5818eee7453ae648b6a9169c6becb05, type: 3}
+    - target: {fileID: 347034989521867416, guid: b5818eee7453ae648b6a9169c6becb05, type: 3}
       propertyPath: m_IsKinematic
       value: 1
       objectReference: {fileID: 0}
