@@ -18,6 +18,23 @@ public class BowlingPin : MonoBehaviour
         startPos = transform.position;
         startRot = transform.rotation;
         localUp = transform.InverseTransformDirection(Vector3.up);
+
+        // Les quilles restent immobiles au démarrage.
+        // Elles deviennent physiques uniquement lorsqu'une boule dynamique les touche.
+        rb.velocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        rb.isKinematic = true;
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        if (rb == null || !rb.isKinematic) return;
+
+        // Un contact avec la boule (ou une autre quille déjà en mouvement)
+        // active la physique de cette quille.
+        Rigidbody other = collision.rigidbody;
+        if (other != null && !other.isKinematic)
+            rb.isKinematic = false;
     }
 
     // Tombée = penchée de plus de maxTilt degrés, ou tombée hors de la piste
@@ -30,9 +47,12 @@ public class BowlingPin : MonoBehaviour
 
     public void ResetPin()
     {
+        // Geler avant de replacer pour éviter toute dérive physique.
+        rb.isKinematic = true;
         rb.velocity = Vector3.zero;
         rb.angularVelocity = Vector3.zero;
         transform.SetPositionAndRotation(startPos, startRot);
+        rb.Sleep();
         IsDown = false;
     }
 }
