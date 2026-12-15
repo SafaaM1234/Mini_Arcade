@@ -629,12 +629,12 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 5bfb48592a1766e418794856eec90f67,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.82807
+      value: 0.92807
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5bfb48592a1766e418794856eec90f67,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.175187
+      value: -2.425187
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5bfb48592a1766e418794856eec90f67,
         type: 3}
@@ -721,6 +721,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   minHeight: -1
+  holdUntilGrabbed: 1
 --- !u!114 &135439479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7785,12 +7786,12 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 5bfb48592a1766e418794856eec90f67,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.83398
+      value: 0.93398
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5bfb48592a1766e418794856eec90f67,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.1778274
+      value: -2.4278274
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5bfb48592a1766e418794856eec90f67,
         type: 3}
@@ -7877,6 +7878,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   minHeight: -1
+  holdUntilGrabbed: 1
 --- !u!114 &1358589856
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12470,12 +12472,12 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 5bfb48592a1766e418794856eec90f67,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.80002
+      value: 0.90002
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5bfb48592a1766e418794856eec90f67,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.4318855
+      value: -2.6818855
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 5bfb48592a1766e418794856eec90f67,
         type: 3}
@@ -12562,6 +12564,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   minHeight: -1
+  holdUntilGrabbed: 1
 --- !u!114 &2088599711
 MonoBehaviour:
   m_ObjectHideFlags: 0
