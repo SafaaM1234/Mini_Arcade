@@ -3,16 +3,21 @@ using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
 
-// Machine à griffe "jeu de chance" : le joueur appuie sur un bouton, la pince descend,
-// remonte, puis un tirage au sort décide si le joueur gagne un lot.
+// Machine à griffe "jeu de chance" : le joueur actionne le levier ou le bouton, la pince descend,
+// se ferme, remonte, puis un tirage au sort décide si le joueur gagne un lot.
 // Aucune physique de saisie : le résultat est un simple tirage aléatoire.
 public class ClawMachine : MonoBehaviour
 {
-    [Header("Pince")]
-    public Transform clawHead;            // la partie qui descend et remonte
+    [Header("Pince (partie qui descend et remonte)")]
+    public Transform clawHead;            // ex : Claw_Piston_02 (les pinces sont ses enfants)
     public float dropDistance = 0.4f;     // distance de descente en mètres
     public float speed = 0.3f;            // vitesse en m/s
     public float pauseAtBottom = 0.6f;    // pause en bas, en secondes
+
+    [Header("Doigts de la pince (facultatif)")]
+    public Transform[] claws;             // ex : Claw_01, Claw_01.001, Claw_01.002
+    public Vector3 closeRotation = new Vector3(20f, 0f, 0f); // rotation locale ajoutée à la fermeture
+    public float closeTime = 0.5f;
 
     [Header("Chance")]
     [Range(0f, 1f)] public float winChance = 0.3f;   // 0.3 = 30 % de chances de gagner
@@ -30,20 +35,32 @@ public class ClawMachine : MonoBehaviour
 
     bool busy;
     int wins;
+    Quaternion[] clawOpenRot;
     readonly Queue<GameObject> spawned = new Queue<GameObject>();
 
     void Start()
     {
         if (messageText) messageText.text = "";
         if (winsText) winsText.text = "Gagnés : 0";
+
+        if (claws != null)
+        {
+            clawOpenRot = new Quaternion[claws.Length];
+            for (int i = 0; i < claws.Length; i++)
+                if (claws[i] != null) clawOpenRot[i] = claws[i].localRotation;
+        }
     }
 
-    // À appeler depuis le bouton
+    // À appeler depuis le levier ou le bouton
     public void Play()
     {
         if (busy || clawHead == null) return;
         StartCoroutine(PlayRoutine());
     }
+
+    // Pour tester sans casque : en mode Play, clic sur les 3 points du composant > "Tester la pince"
+    [ContextMenu("Tester la pince")]
+    void TestPlay() { Play(); }
 
     IEnumerator PlayRoutine()
     {
@@ -54,8 +71,10 @@ public class ClawMachine : MonoBehaviour
         Vector3 bottom = top + Vector3.down * dropDistance;
 
         yield return MoveTo(bottom);
+        yield return RotateClaws(true);
         yield return new WaitForSeconds(pauseAtBottom);
         yield return MoveTo(top);
+        yield return RotateClaws(false);
 
         if (Random.value < winChance) Win(); else Lose();
         busy = false;
@@ -69,6 +88,31 @@ public class ClawMachine : MonoBehaviour
             yield return null;
         }
         clawHead.position = target;
+    }
+
+    IEnumerator RotateClaws(bool closed)
+    {
+        if (claws == null || claws.Length == 0 || clawOpenRot == null) yield break;
+
+        Quaternion[] from = new Quaternion[claws.Length];
+        Quaternion[] to = new Quaternion[claws.Length];
+        for (int i = 0; i < claws.Length; i++)
+        {
+            if (claws[i] == null) continue;
+            from[i] = claws[i].localRotation;
+            to[i] = closed ? clawOpenRot[i] * Quaternion.Euler(closeRotation) : clawOpenRot[i];
+        }
+
+        float t = 0f;
+        while (t < 1f)
+        {
+            t += Time.deltaTime / Mathf.Max(0.01f, closeTime);
+            for (int i = 0; i < claws.Length; i++)
+                if (claws[i] != null) claws[i].localRotation = Quaternion.Slerp(from[i], to[i], t);
+            yield return null;
+        }
+        for (int i = 0; i < claws.Length; i++)
+            if (claws[i] != null) claws[i].localRotation = to[i];
     }
 
     void Win()
