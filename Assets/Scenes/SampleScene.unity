@@ -13277,7 +13277,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4c7e51991f5a414aa344978fc844d27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  gameManager: {fileID: 914901548}
+  gameManager: {fileID: 845719445}
   pins:
   - {fileID: 8343773298346856113}
   - {fileID: 1451626948}
