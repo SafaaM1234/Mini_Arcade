@@ -6,6 +6,7 @@ using UnityEngine;
 public class BowlingPin : MonoBehaviour
 {
     public bool IsDown { get; set; }
+    public bool WasHit { get; private set; }
 
     Vector3 startPos;
     Quaternion startRot;
@@ -34,7 +35,7 @@ public class BowlingPin : MonoBehaviour
         // active la physique de cette quille.
         Rigidbody other = collision.rigidbody;
         if (other != null && !other.isKinematic)
-            rb.isKinematic = false;
+            WasHit = true;
     }
 
     // Tombée = penchée de plus de maxTilt degrés, ou tombée hors de la piste
@@ -43,6 +44,11 @@ public class BowlingPin : MonoBehaviour
         Vector3 up = transform.TransformDirection(localUp);
         if (Vector3.Angle(up, Vector3.up) > maxTilt) return true;
         return transform.position.y < startPos.y - 0.3f;
+    }
+
+    public void EnablePhysics()
+    {
+        if (rb != null) rb.isKinematic = false;
     }
 
     public void ResetPin()
@@ -54,5 +60,6 @@ public class BowlingPin : MonoBehaviour
         transform.SetPositionAndRotation(startPos, startRot);
         rb.Sleep();
         IsDown = false;
+        WasHit = false;
     }
 }
