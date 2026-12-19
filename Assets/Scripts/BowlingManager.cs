@@ -38,6 +38,23 @@ public class BowlingManager : MonoBehaviour
 
         if (!running || resetting) return;
 
+        // Dès qu'une quille est touchée par la boule, activer la physique de tout le groupe.
+        // Cela permet aux quilles de se renverser les unes les autres.
+        bool firstHit = false;
+        foreach (BowlingPin pin in pins)
+        {
+            if (pin != null && pin.WasHit)
+            {
+                firstHit = true;
+                break;
+            }
+        }
+        if (firstHit)
+        {
+            foreach (BowlingPin pin in pins)
+                if (pin != null) pin.EnablePhysics();
+        }
+
         foreach (BowlingPin pin in pins)
         {
             if (pin.IsDown) continue;
